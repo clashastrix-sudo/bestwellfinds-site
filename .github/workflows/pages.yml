@@ -1,0 +1,37 @@
+name: Publicar GitHub Pages
+"on":
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair site
+        run: |
+          mkdir -p _extract _site
+          unzip -o bestwellfinds-site.zip -d _extract
+          if [ -d "_extract/bestwellfinds-site" ]; then SRC="_extract/bestwellfinds-site"; else SRC="_extract"; fi
+          cp -a "$SRC"/. _site/
+          echo "bestwellfinds.com" > _site/CNAME
+          touch _site/.nojekyll
+          find _site -type f | sort
+          test -f _site/mellow-zen-pl/index.html
+          grep -R "rs1wt.doctorary.com" _site/mellow-zen-pl/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
