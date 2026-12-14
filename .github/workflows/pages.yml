@@ -28,7 +28,7 @@ jobs:
           touch _site/.nojekyll
           find _site -type f | sort
           test -f _site/mellow-zen-pl/index.html
-          grep -R "rs1wt.doctorary.com" _site/mellow-zen-pl/index.html
+          grep -R "mellow-zen.doctorary.com" _site/mellow-zen-pl/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
