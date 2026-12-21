@@ -25,11 +25,15 @@ jobs:
           if [ -d "_extract/bestwellfinds-site" ]; then cp -a _extract/bestwellfinds-site/. _site/; fi
           cp -a _extract/. _site/
           rm -rf _site/bestwellfinds-site
+          mkdir -p _site/nautubone-rs
+          cp -a nautubone-rs/. _site/nautubone-rs/
           echo "bestwellfinds.com" > _site/CNAME
           touch _site/.nojekyll
           find _site -type f | sort
           test -f _site/mellow-zen-pl/index.html
           test -f _site/aurivit-it/index.html
+          test -f _site/nautubone-rs/index.html
+          test -f _site/nautubone-rs/assets/nautubone.jpg
           grep -R "mellow-zen.doctorary.com" _site/mellow-zen-pl/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
